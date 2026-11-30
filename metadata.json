@@ -1,0 +1,16 @@
+{
+  "repo": "facebook-posts-scraper",
+  "actor": "deepmine/facebook-posts-scraper",
+  "homepage": "https://apify.com/deepmine/facebook-posts-scraper",
+  "description": "Facebook Posts Scraper via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "facebook-posts-scraper",
+    "facebook-scraper",
+    "facebook-page-scraper",
+    "social-media-monitoring",
+    "mcp-server",
+    "n8n-workflow",
+    "apify-actor",
+    "web-scraping"
+  ]
+}

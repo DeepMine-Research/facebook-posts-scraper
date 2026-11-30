@@ -1,0 +1,78 @@
+{
+  "actor": "deepmine/facebook-posts-scraper",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "1.20.2",
+  "inputFields": [
+    "startUrls",
+    "resultsLimit",
+    "includeComments"
+  ],
+  "outputFields": {
+    "postId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pageName": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "time": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "likes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "shares": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "pricingEffectiveSince": "2026-10-18T22:37:45.000Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Post",
+      "description": "One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free.",
+      "usdPerEvent": {
+        "FREE": "0.00179",
+        "BRONZE": "0.00149",
+        "SILVER": "0.00119",
+        "GOLD": "0.00079",
+        "PLATINUM": "0.00079",
+        "DIAMOND": "0.00079"
+      }
+    },
+    {
+      "key": "comment",
+      "name": "Comment",
+      "description": "One comment or reply in the Comments dataset. Only when 'Get comments of each post' is on.",
+      "usdPerEvent": {
+        "flat": "0.00024"
+      }
+    }
+  ]
+}
