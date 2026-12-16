@@ -1,0 +1,9 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/nasa"
+    }
+  ],
+  "resultsLimit": 20,
+  "onlyPostsNewerThan": "30 days"
+}

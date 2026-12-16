@@ -11,13 +11,65 @@ Collect public Facebook page posts with text, timestamps, and engagement counts.
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) by its permanent Actor ID, `XGivOUAkUfVQgA5h9`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("XGivOUAkUfVQgA5h9").call(  # Facebook Posts Scraper
+    run_input={
+        "startUrls": [{"url": "https://www.facebook.com/humansofnewyork"}],
+        "resultsLimit": 5,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('XGivOUAkUfVQgA5h9').call( // Facebook Posts Scraper
+  {
+    startUrls: [{ url: 'https://www.facebook.com/humansofnewyork' }],
+    resultsLimit: 5,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~facebook-posts-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":10}'
+curl -sS -X POST "https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":5}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, the 5 newest posts of one Page.
+- [`page-posts-last-30-days.json`](examples/presets/page-posts-last-30-days.json): up to 20 posts from the last 30 days.
+- [`posts-with-comments.json`](examples/presets/posts-with-comments.json): 5 posts with up to 10 comments each.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/facebook-posts-scraper` works too (`deepmine~facebook-posts-scraper` in REST URLs).
 
 ## Quick start
 
