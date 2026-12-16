@@ -99,7 +99,7 @@ USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines th
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Post | $1.79 | $1.49 | $1.19 | $0.79 | $0.79 | $0.79 | One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free. |
+| Post | $0.89 | $0.69 | $0.59 | $0.49 | $0.49 | $0.49 | One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free. |
 | Comment | $0.24 | $0.24 | $0.24 | $0.24 | $0.24 | $0.24 | One comment or reply in the Comments dataset. Only when 'Get comments of each post' is on. |
 
 ## MCP
