@@ -2,6 +2,23 @@
 
 Collect public Facebook page posts with text, timestamps, and engagement counts. These examples call the hosted [Apify Actor](https://apify.com/deepmine/facebook-posts-scraper) and return its default dataset as JSON.
 
+<!-- price-sync: actor=deepmine/facebook-posts-scraper -->
+> **All-in price, checked December 15, 2026:** [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) costs $0.89 on Free and $0.49 on Business per 1,000 posts, and comments are optional at $0.24 per 1,000, with no start fee.
+>
+> For comparison, `apify/facebook-posts-scraper` lists $5.00 on Free and $2.00 on Business per 1,000 posts, plus a start fee.
+>
+> For comments only, [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper) costs $0.15 on Free and $0.12 on Business per 1,000 comments.
+>
+> **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
+
+Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+
+```bash
+curl -s -X POST "https://api.apify.com/v2/acts/deepmine~facebook-posts-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
+  -d '{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":10}'
+```
+
 ## Quick start
 
 Set `APIFY_TOKEN` in your shell from your [Apify integrations settings](https://console.apify.com/settings/integrations). Run one command from the repository root. Each starts a separate, billable run.
