@@ -1,14 +1,33 @@
 # Facebook Posts Scraper
 
-Collect public Facebook page posts with text, timestamps, and engagement counts. These examples call the hosted [Apify Actor](https://apify.com/deepmine/facebook-posts-scraper) and return its default dataset as JSON.
+## Switch from Apify's Facebook Posts Scraper in 10 seconds
+
+**From $0.49/1K Facebook posts, $0 start, no login. 4x cheaper than the most used Facebook posts scraper on Apify.** Change one Actor ID and keep your input:
+
+```diff
+- run = client.actor("apify/facebook-posts-scraper").call(run_input=run_input)
++ run = client.actor("deepmine/facebook-posts-scraper").call(run_input=run_input)
+```
 
 <!-- price-sync: actor=deepmine/facebook-posts-scraper -->
-> **All-in price, checked December 21, 2026:** [Facebook Posts Scraper](https://apify.com/deepmine/facebook-posts-scraper) costs $0.69 on Free and $0.49 on Business per 1,000 posts, and comments are optional at $0.15 on Free and $0.12 on Business per 1,000, with no start fee.
->
-> For comparison, `apify/facebook-posts-scraper` lists $5.00 on Free and $2.00 on Business per 1,000 posts, plus a start fee.
->
-> For comments only, [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper) costs $0.15 on Free and $0.12 on Business per 1,000 comments.
->
+| Price per 1,000 posts | This Actor | `apify/facebook-posts-scraper` | Cheaper |
+| --- | ---: | ---: | ---: |
+| Free | **$0.69** | $5.00 | 7x |
+| Starter | **$0.69** | $4.00 | 5x |
+| Scale | **$0.59** | $2.50 | 4x |
+| Business | **$0.49** | $2.00 | 4x |
+| Start fee | **$0** | $0.001 per run | |
+
+USD per 1,000 posts, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+
+**Input mapping:** `startUrls`, `resultsLimit`, `captionText`, `onlyPostsNewerThan` and `onlyPostsOlderThan` keep their names. The date filter and video transcripts are in the price. Comments are optional and cost $0.15 per 1,000 on Free and Starter, $0.13 on Scale and $0.12 on Business.
+
+**Ready to import:** [n8n](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/n8n/facebook-posts.json), [Make](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/make/facebook-posts.json) and [MCP](https://github.com/Preternix/apify-n8n-templates/blob/main/drop-in/mcp/facebook-posts.json) files for this job, the [switch guide](https://preternix.com/switch/facebook-meta/) on [preternix.com](https://preternix.com), or [all templates](https://preternix.com/templates/).
+
+Collect public Facebook page posts with text, timestamps, and engagement counts. These examples call the hosted [Apify Actor](https://apify.com/deepmine/facebook-posts-scraper) and return its default dataset as JSON.
+
+> For comments only, use [Facebook Comments Scraper](https://apify.com/deepmine/facebook-comments-scraper).
+
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
 ## Copy-paste quickstart
@@ -166,9 +185,9 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines the tier. Check [current pricing](https://apify.com/deepmine/facebook-posts-scraper/pricing) before running at scale.
+USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/facebook-posts-scraper/pricing) before running at scale.
 
-| Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
+| Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 | Post | $0.69 | $0.69 | $0.59 | $0.49 | $0.49 | $0.49 | One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free. |
 | Comment | $0.15 | $0.15 | $0.13 | $0.12 | $0.12 | $0.12 | One comment or reply in the Comments dataset. Only when 'Get comments of each post' is on. |
