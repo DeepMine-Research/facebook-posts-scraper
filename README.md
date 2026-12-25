@@ -2,7 +2,7 @@
 
 ## Switch from Apify's Facebook Posts Scraper in 10 seconds
 
-**From $0.49/1K Facebook posts, $0 start, no login. 4x cheaper than the most used Facebook posts scraper on Apify.** Change one Actor ID and keep your input:
+**From $0.34/1K Facebook posts, $0 start, no login. 5x cheaper than the most used Facebook posts scraper on Apify.** Change one Actor ID and keep your input:
 
 ```diff
 - run = client.actor("apify/facebook-posts-scraper").call(run_input=run_input)
@@ -12,13 +12,13 @@
 <!-- price-sync: actor=deepmine/facebook-posts-scraper -->
 | Price per 1,000 posts | This Actor | `apify/facebook-posts-scraper` | Cheaper |
 | --- | ---: | ---: | ---: |
-| Free | **$0.69** | $5.00 | 7x |
-| Starter | **$0.69** | $4.00 | 5x |
-| Scale | **$0.59** | $2.50 | 4x |
-| Business | **$0.49** | $2.00 | 4x |
+| Free | **$0.45** | $5.00 | 11x |
+| Starter | **$0.45** | $4.00 | 8x |
+| Scale | **$0.40** | $2.50 | 6x |
+| Business | **$0.34** | $2.00 | 5x |
 | Start fee | **$0** | $0.001 per run | |
 
-USD per 1,000 posts, Apify Store list prices checked December 22, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
+USD per 1,000 posts, Apify Store list prices checked December 24, 2026. The headline is the smallest gap of the four plans, rounded down. Add-ons of the other Actor are left out. You need an Apify account and token to run it.
 
 **Input mapping:** `startUrls`, `resultsLimit`, `captionText`, `onlyPostsNewerThan` and `onlyPostsOlderThan` keep their names. The date filter and video transcripts are in the price. Comments are optional and cost $0.15 per 1,000 on Free and Starter, $0.13 on Scale and $0.12 on Business.
 
@@ -58,7 +58,7 @@ for item in client.dataset(run["defaultDatasetId"]).iterate_items():
     print(item)
 ```
 
-**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.mts`)
 
 ```typescript
 import { ApifyClient } from 'apify-client';
@@ -84,7 +84,70 @@ curl -sS -X POST "https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-d
   -d '{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":5}'
 ```
 
-Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+**n8n** (copy the block, click the canvas, press Ctrl+V)
+
+```json
+{
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-dataset-items?maxTotalChargeUsd=0.05",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"startUrls\":[{\"url\":\"https://www.facebook.com/humansofnewyork\"}],\"resultsLimit\":5}",
+        "options": {
+          "timeout": 310000
+        }
+      },
+      "id": "7b09a60f-ddb8-5239-bf6b-b17458c4c27c",
+      "name": "Facebook Posts Scraper",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {}
+}
+```
+
+Open the node and create a **Bearer Auth** credential with your Apify token. Every result row becomes one n8n item.
+
+**Make** (add the **HTTP** app, module **Make a request**)
+
+| Setting | Value |
+| --- | --- |
+| URL | `https://api.apify.com/v2/acts/XGivOUAkUfVQgA5h9/run-sync-get-dataset-items?maxTotalChargeUsd=0.05` |
+| Method | `POST` |
+| Header | Name `Authorization`, value `Bearer YOUR_APIFY_TOKEN` |
+| Body type | `Raw`, content type `JSON (application/json)` |
+| Request content | `{"startUrls":[{"url":"https://www.facebook.com/humansofnewyork"}],"resultsLimit":5}` |
+| Parse response | `Yes` |
+| Timeout | `300` |
+
+Add an **Iterator** on `Data` to get one bundle per row. The n8n node and the Make module wait up to 5 minutes. For longer runs, start the run with `/runs` and read its dataset when it has finished.
+
+**Claude, Cursor and other MCP clients** (sign in to Apify when asked)
+
+```json
+{
+  "mcpServers": {
+    "apify-facebook-posts-scraper": {
+      "type": "http",
+      "url": "https://mcp.apify.com/?tools=call-actor,deepmine/facebook-posts-scraper"
+    }
+  }
+}
+```
+
+`call-actor` is the tool that accepts a spend cap, so ask your assistant to cap the run at $0.05.
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 24, 2026:
 
 - [`quickstart.json`](examples/presets/quickstart.json): the input above, the 5 newest posts of one Page.
 - [`page-posts-last-30-days.json`](examples/presets/page-posts-last-30-days.json): up to 20 posts from the last 30 days.
@@ -185,11 +248,11 @@ Selected fields from the hosted dataset definition. Availability varies by recor
 
 ## Pricing
 
-USD per 1,000 events, checked December 22, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/facebook-posts-scraper/pricing) before running at scale.
+USD per 1,000 events, checked December 24, 2026. Your Apify plan sets the price. Check [current pricing](https://apify.com/deepmine/facebook-posts-scraper/pricing) before running at scale.
 
 | Event | Free | Starter | Scale | Business | Platinum | Diamond | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Post | $0.69 | $0.69 | $0.59 | $0.49 | $0.49 | $0.49 | One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free. |
+| Post | $0.45 | $0.45 | $0.40 | $0.34 | $0.34 | $0.34 | One Facebook post in your dataset, with every field. Charged once per post per run, however many inputs list it. Date filters are free. |
 | Comment | $0.15 | $0.15 | $0.13 | $0.12 | $0.12 | $0.12 | One comment or reply in the Comments dataset. Only when 'Get comments of each post' is on. |
 
 ## MCP
